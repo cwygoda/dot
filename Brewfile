@@ -84,6 +84,7 @@ brew "neovim"                   # Vim-fork focused on extensibility
 brew "nnn"                      # Terminal file manager
 brew "ohueter/tap/autokbisw"    # Auto keyboard input language switching
 brew "openrtsp"                 # Command-line RTSP client
+brew "openspec"                 # Spec-driven development (SDD) for AI coding assistants
 brew "optipng"                  # PNG optimization
 brew "pandoc"                   # Markup format conversion
 brew "parquet-cli"              # Apache Parquet command-line tools and utilities
@@ -113,7 +114,7 @@ brew "terminal-notifier"        # macOS notifications CLI
 brew "terrascan"                # IaC compliance and security scanner
 brew "terrastruct/tap/tala"     # Advanced diagram layout engine for D2
 brew "the_silver_searcher"      # Code search (ag)
-brew "tldr"                     # Simplified man pages
+brew "tlrc"                     # Simplified man pages
 brew "tmux"                     # Terminal multiplexer
 brew "tokei"                    # Code statistics
 brew "tree"                     # Directory tree visualization
