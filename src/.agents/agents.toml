@@ -1,0 +1,11 @@
+version = 1
+agents = ["pi"]
+
+[[skills]]
+name = "dotagents"
+source = "getsentry/dotagents"
+
+[[skills]]
+name = "test-audit"
+source = "openclaw/openclaw"
+ref = "d0f76989509374d77a49049d953d0dcb6d30082b"
