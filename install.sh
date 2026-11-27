@@ -105,3 +105,5 @@ if [[ ! -e "$GITCONFIG_LOCAL" ]]; then
 EOF
     echo "[CREATED] $GITCONFIG_LOCAL"
 fi
+
+npx @sentry/dotagents install
