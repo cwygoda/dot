@@ -8,7 +8,6 @@ if status is-interactive
     zoxide init fish | source
     starship init fish | source
     mise activate fish | source
-    direnv hook fish | source
 
     # Aliases
     alias ls eza
