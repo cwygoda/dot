@@ -1,0 +1,25 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// Tools come from mise.toml; install hooks with `hk install --mise`.
+
+// Like pre-commit, report every failing step instead of stopping at the first
+fail_fast = false
+
+steps {
+  ["trailing-whitespace"] = Builtins.trailing_whitespace
+  ["end-of-file-fixer"] = Builtins.newlines
+  ["check-added-large-files"] = Builtins.check_added_large_files
+  ["gitleaks"] = Builtins.gitleaks
+  // parse-only, like pre-commit's check-yaml (yamllint would also enforce style)
+  ["check-yaml"] {
+    glob = List("**/*.yml", "**/*.yaml")
+    check = "yq eval 'true' {{files}} > /dev/null"
+  }
+  // builtin markdown_lint uses markdownlint-cli; this repo configures cli2
+  ["markdownlint-cli2"] {
+    glob = List("**/*.md", "**/*.markdown")
+    check = "markdownlint-cli2 {{files}}"
+    fix = "markdownlint-cli2 --fix {{files}}"
+  }
+}
