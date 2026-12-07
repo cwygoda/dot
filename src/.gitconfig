@@ -3,6 +3,7 @@
 
 [user]
     name = Christian Wygoda
+    signingkey = /Users/cwygoda/.ssh/id_ecdsa384.pub
 
 [alias]
     st = status
@@ -46,5 +47,6 @@
 
 [init]
 	defaultBranch = main
-[commit]
-	gpgsign = true
+
+[gpg]
+	format = ssh
