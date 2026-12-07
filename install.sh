@@ -47,9 +47,9 @@ prompt_overwrite() {
 SRC_DIR="$(cd "$(dirname "$0")/src" && pwd)"
 HOME_DIR="$HOME"
 
-find "$SRC_DIR" -type f | while read -r src_file; do
-    # Get relative path from src directory
-    rel_path="${src_file#$SRC_DIR/}"
+# tracked + untracked files, minus anything gitignored
+git -C "$SRC_DIR" ls-files -z --cached --others --exclude-standard | while IFS= read -r -d '' rel_path; do
+    src_file="$SRC_DIR/$rel_path"
     target_path="$HOME_DIR/$rel_path"
 
     if [[ -e "$target_path" ]]; then
